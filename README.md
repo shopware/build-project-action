@@ -20,21 +20,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
 
       # Ensure shopware-cli is installed
-      - uses: shopware/shopware-cli-action@v1
+      - uses: shopware/shopware-cli-action@v3
 
       # Build the project
       - name: Build with shopware-cli
-        uses: shopwarelabs/build-project-action@v1
+        uses: shopware/build-project-action@v1
 ```
 
 ### Example with cache key customization
 
 ```yaml
       - name: Build with shopware-cli
-        uses: shopwarelabs/build-project-action@v1
+        uses: shopware/build-project-action@v1
         with:
           path: ./my-project
           additional-composer-cache-key: php-${{ matrix.php-version }}
