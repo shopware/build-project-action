@@ -4,7 +4,7 @@ GitHub Action to build a Shopware project using `shopware-cli`. It runs the Shop
 
 ## Requirements
 - `shopware-cli` available on the runner. Recommended: install via the official setup action:
-  - `- uses: shopware/shopware-cli-action@v1`
+  - `- uses: shopware/shopware-cli-action@v3`
 
 ## Inputs
 - `path`: Path to the project to build. Default: `.`
@@ -20,21 +20,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
 
       # Ensure shopware-cli is installed
-      - uses: shopware/shopware-cli-action@v1
+      - uses: shopware/shopware-cli-action@v3
 
       # Build the project
       - name: Build with shopware-cli
-        uses: shopwarelabs/build-project-action@v1
+        uses: shopware/build-project-action@v1
 ```
 
 ### Example with cache key customization
 
 ```yaml
       - name: Build with shopware-cli
-        uses: shopwarelabs/build-project-action@v1
+        uses: shopware/build-project-action@v1
         with:
           path: ./my-project
           additional-composer-cache-key: php-${{ matrix.php-version }}
@@ -51,6 +51,13 @@ The difference to just running the command is that the action provides:
 1. **Composer Dependency Caching**: Automatically caches Composer dependencies based on `composer.lock` (or `composer.json` if lock file doesn't exist) to speed up builds
 2. **GitHub Actions Cache API Access**: Enables caching of build artifacts
 3. **Smart Cache Keys**: Generates cache keys based on the platform and dependency file contents, with optional custom suffixes
+
+For Asset Caching following is required in your `.shopware-project.yaml`:
+
+```yaml
+build:
+    asset_caching: true
+```
 
 ### Composer Caching
 
